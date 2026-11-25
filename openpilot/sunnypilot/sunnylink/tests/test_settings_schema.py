@@ -289,6 +289,7 @@ class TestKnownVehicleSettings(OpenpilotTestCase):
     assert "ToyotaTSS2Smooth" in keys
     assert "ToyotaEnhancedBsm" in keys
     assert "BlindSpotChime" in collect_all_keys(schema)
+    assert "BlindSpotCarChime" in collect_all_keys(schema)
 
   def test_tesla_has_coop_steering(self, schema):
     keys = {i["key"] for i in _brand_items(schema["vehicle_settings"].get("tesla"))}

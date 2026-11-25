@@ -41,6 +41,14 @@ class VisualsLayout(Widget):
            "Hazard lights do not trigger it. Quiet Mode mutes it. This is a notification only."),
         None,
       ),
+      "BlindSpotCarChime": (
+        lambda: tr("Blind Spot Chime on Car Speaker (Alpha)"),
+        tr("Also play the blind spot chime on the car's own buzzer (Toyota and Lexus with blind spot monitoring), " +
+           "only while openpilot is disengaged. Requires Blind Spot Chime. It beeps again every 5 seconds while the " +
+           "turn signal stays on toward an occupied lane. Quiet Mode mutes it. Changes take effect after an onroad " +
+           "cycle (turn the car off and on) or a reboot. Alpha."),
+        None,
+      ),
       "TorqueBar": (
         lambda: tr("Steering Arc"),
         tr("Display steering arc on the driving screen when lateral control is enabled."),
