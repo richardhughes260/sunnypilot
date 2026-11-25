@@ -130,9 +130,12 @@ def initialize_params(params) -> list[dict[str, Any]]:
     "ToyotaTSS2Smooth",
   ])
 
-  # blind spot chime, also played on the car's buzzer where supported (Toyota LKAS_HUD TWO_BEEPS)
+  # blind spot chime, also played on the car's buzzer where supported (Toyota LKAS_HUD TWO_BEEPS).
+  # BlindSpotCarChime is opt-in on top of BlindSpotChime; Quiet Mode mutes the car beep too.
   keys.extend([
     "BlindSpotChime",
+    "BlindSpotCarChime",
+    "QuietMode",
   ])
 
   return [{k: params.get(k, return_default=True)} for k in keys]

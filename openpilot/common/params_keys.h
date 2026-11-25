@@ -250,6 +250,7 @@ inline static std::unordered_map<std::string, ParamKeyAttributes> keys = {
 
     {"BlindSpot", {PERSISTENT | BACKUP, BOOL, "0"}},
     {"BlindSpotChime", {PERSISTENT | BACKUP, BOOL, "1"}},
+    {"BlindSpotCarChime", {PERSISTENT | BACKUP, BOOL, "0"}},
 
     // sunnypilot model params
     {"CameraOffset", {PERSISTENT | BACKUP, FLOAT, "0.0"}},
