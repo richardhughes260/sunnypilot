@@ -130,4 +130,9 @@ def initialize_params(params) -> list[dict[str, Any]]:
     "ToyotaEnhancedBsm",
   ])
 
+  # blind spot chime, also played on the car's buzzer where supported (Toyota LKAS_HUD TWO_BEEPS)
+  keys.extend([
+    "BlindSpotChime",
+  ])
+
   return [{k: params.get(k, return_default=True)} for k in keys]
