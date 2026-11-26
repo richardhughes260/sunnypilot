@@ -44,7 +44,7 @@ class VisualsLayout(Widget):
       "BlindSpotCarChime": (
         lambda: tr("Blind Spot Chime on Car Speaker (Alpha)"),
         tr("Also play the blind spot chime on the car's own buzzer (Toyota and Lexus with blind spot monitoring), " +
-           "only while openpilot is disengaged. Requires Blind Spot Chime. It beeps again every 5 seconds while the " +
+           "whether or not openpilot is engaged. Requires Blind Spot Chime. It beeps again every 5 seconds while the " +
            "turn signal stays on toward an occupied lane. Quiet Mode mutes it. Changes take effect after an onroad " +
            "cycle (turn the car off and on) or a reboot. Alpha."),
         None,
