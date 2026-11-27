@@ -196,6 +196,8 @@ inline static std::unordered_map<std::string, ParamKeyAttributes> keys = {
 
     {"DynamicExperimentalControl", {PERSISTENT | BACKUP, BOOL, "0"}},
     {"BlindSpot", {PERSISTENT | BACKUP, BOOL, "0"}},
+    {"BlindSpotChime", {PERSISTENT | BACKUP, BOOL, "1"}},
+    {"BlindSpotCarChime", {PERSISTENT | BACKUP, BOOL, "0"}},
 
     // sunnypilot model params
     {"LagdToggle", {PERSISTENT | BACKUP, BOOL, "1"}},

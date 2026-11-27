@@ -29,6 +29,24 @@ VisualsPanel::VisualsPanel(QWidget *parent) : QWidget(parent) {
       false,
     },
     {
+      "BlindSpotChime",
+      tr("Blind Spot Chime"),
+      tr("Play a chime when a turn signal is on and a vehicle is detected in that side's blind spot. "
+         "It also sounds while openpilot is disengaged, at low speed, and with Auto Lane Change off. "
+         "Hazard lights do not trigger it. Quiet Mode mutes it. This is a notification only."),
+      "../assets/offroad/icon_monitoring.png",
+      false,
+    },
+    {
+      "BlindSpotCarChime",
+      tr("Blind Spot Chime on Car Speaker (Alpha)"),
+      tr("Also play the blind spot chime on the car's own buzzer (Toyota and Lexus with blind spot monitoring), "
+         "whether or not openpilot is engaged. Requires Blind Spot Chime. It beeps again every 5 seconds while the "
+         "turn signal stays on toward an occupied lane. Quiet Mode mutes it. Alpha."),
+      "../assets/offroad/icon_monitoring.png",
+      true,
+    },
+    {
       "RainbowMode",
       tr("Enable Tesla Rainbow Mode"),
       RainbowizeWords(tr("A beautiful rainbow effect on the path the model wants to take.")) + "<br/><i>" + tr("It")+ " <b>" + tr("does not") + "</b> " + tr("affect driving in any way.") + "</i>",

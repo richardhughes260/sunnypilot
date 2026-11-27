@@ -27,6 +27,7 @@ from openpilot.system.version import get_build_metadata
 from openpilot.sunnypilot.mads.mads import ModularAssistiveDrivingSystem
 from openpilot.sunnypilot.selfdrive.car.car_specific import CarSpecificEventsSP
 from openpilot.sunnypilot.selfdrive.car.cruise_helpers import CruiseHelper
+from openpilot.sunnypilot.selfdrive.controls.lib.blindspot_chime import BlindspotChime
 from openpilot.sunnypilot.selfdrive.selfdrived.events import EventsSP
 
 REPLAY = "REPLAY" in os.environ
@@ -165,6 +166,9 @@ class SelfdriveD(CruiseHelper):
     self.mads = ModularAssistiveDrivingSystem(self)
 
     self.car_events_sp = CarSpecificEventsSP(self.CP, self.params)
+
+    self.blindspot_chime = BlindspotChime()
+    self.blindspot_chime_enabled = self.params.get_bool("BlindSpotChime")
 
     CruiseHelper.__init__(self, self.CP)
 
@@ -307,6 +311,12 @@ class SelfdriveD(CruiseHelper):
       self.events_sp.add(custom.OnroadEventSP.EventName.laneTurnLeft)
     elif lane_turn_direction == custom.TurnDirection.turnRight:
       self.events_sp.add(custom.OnroadEventSP.EventName.laneTurnRight)
+
+    # Same-side blind spot chime. Independent of engagement, speed, and auto lane change.
+    # laneChangeBlocked stays as-is and still owns the engaged pre-lane-change case.
+    if self.blindspot_chime.update(CS.leftBlinker, CS.rightBlinker, CS.leftBlindspot, CS.rightBlindspot,
+                                   self.sm.frame * DT_CTRL, self.blindspot_chime_enabled and CS.canValid):
+      self.events_sp.add(custom.OnroadEventSP.EventName.blindspotChime)
 
     for i, pandaState in enumerate(self.sm['pandaStates']):
       # All pandas must match the list of safetyConfigs, and if outside this list, must be silent or noOutput
@@ -583,6 +593,7 @@ class SelfdriveD(CruiseHelper):
       self.disengage_on_accelerator = self.params.get_bool("DisengageOnAccelerator")
       self.experimental_mode = self.params.get_bool("ExperimentalMode") and self.CP.openpilotLongitudinalControl
       self.personality = self.params.get("LongitudinalPersonality", return_default=True)
+      self.blindspot_chime_enabled = self.params.get_bool("BlindSpotChime")
 
       self.mads.read_params()
       time.sleep(0.1)

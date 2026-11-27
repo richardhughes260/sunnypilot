@@ -52,6 +52,16 @@ def check_selfdrive_timeout_alert(sm):
   return False
 
 
+BLINDSPOT_CHIME_ALERT_TYPE = "blindspotChime/"
+
+
+def playback_volume(alert_type: str, current_volume: float) -> float:
+  # Only the blind-spot chime. Full scale, skipping the ambient-noise gain from calculate_volume.
+  if alert_type.startswith(BLINDSPOT_CHIME_ALERT_TYPE):
+    return MAX_VOLUME
+  return current_volume
+
+
 class Soundd(QuietMode):
   def __init__(self):
     super().__init__()
@@ -59,6 +69,7 @@ class Soundd(QuietMode):
     self.load_sounds()
 
     self.current_alert = AudibleAlert.none
+    self.current_alert_type = ""
     self.current_volume = MIN_VOLUME
     self.current_sound_frame = 0
 
@@ -100,23 +111,24 @@ class Soundd(QuietMode):
         written_frames += frames_to_write
         self.current_sound_frame += frames_to_write
 
-    return ret * self.current_volume
+    return ret * playback_volume(self.current_alert_type, self.current_volume)
 
   def callback(self, data_out: np.ndarray, frames: int, time, status) -> None:
     if status:
       cloudlog.warning(f"soundd stream over/underflow: {status}")
     data_out[:frames, 0] = self.get_sound_data(frames)
 
-  def update_alert(self, new_alert):
+  def update_alert(self, new_alert, alert_type: str = ""):
     current_alert_played_once = self.current_alert == AudibleAlert.none or self.current_sound_frame > len(self.loaded_sounds[self.current_alert])
     if self.current_alert != new_alert and (new_alert != AudibleAlert.none or current_alert_played_once):
       self.current_alert = new_alert
+      self.current_alert_type = alert_type
       self.current_sound_frame = 0
 
   def get_audible_alert(self, sm):
     if sm.updated['selfdriveState']:
       new_alert = sm['selfdriveState'].alertSound.raw
-      self.update_alert(new_alert)
+      self.update_alert(new_alert, sm['selfdriveState'].alertType)
     elif check_selfdrive_timeout_alert(sm):
       self.update_alert(AudibleAlert.warningImmediate)
       self.selfdrive_timeout_alert = True
